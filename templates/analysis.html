@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="analysis-container">
+
+    <h2 class="page-title">
+        📝 Doctor Clinical Analysis
+    </h2>
+
+    <p class="page-subtitle">
+        This section allows the attending doctor to record clinical
+        interpretation after reviewing the AI-based diagnosis.
+    </p>
+
+    <hr>
+
+    <form method="post" class="analysis-form">
+
+        <!-- DISEASE -->
+        <div class="form-group">
+            <label for="disease">
+                <i class="fas fa-diagnoses"></i> Disease Category
+            </label>
+            <select name="disease" id="disease" required>
+                <option value="">-- Select Disease --</option>
+                <option value="alzheimers">Alzheimer's</option>
+                <option value="brain_tumor">Brain Tumor</option>
+                <option value="brain_stroke">Brain Stroke</option>
+            </select>
+        </div>
+
+        <!-- CLINICAL OBSERVATION -->
+        <div class="form-group">
+            <label for="analysis">
+                <i class="fas fa-notes-medical"></i> Clinical Observations
+            </label>
+            <textarea
+                name="analysis"
+                id="analysis"
+                rows="7"
+                placeholder="Enter clinical findings, symptoms, imaging interpretation, and medical reasoning..."
+                required></textarea>
+        </div>
+
+        <!-- RECOMMENDATION -->
+        <div class="form-group">
+            <label for="recommendation">
+                <i class="fas fa-clipboard-check"></i> Clinical Recommendation
+            </label>
+            <textarea
+                name="recommendation"
+                id="recommendation"
+                rows="4"
+                placeholder="Suggested follow-up, tests, referrals, or treatment plan..."></textarea>
+        </div>
+
+        <!-- DISCLAIMER -->
+        <div class="clinical-note">
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong>Note:</strong>
+            This analysis represents the clinician’s judgment and should
+            be used in conjunction with AI findings and patient history.
+        </div>
+
+        <!-- SUBMIT -->
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">
+                <i class="fas fa-save"></i> Save Clinical Analysis
+            </button>
+        </div>
+
+    </form>
+
+    <div class="success-note">
+        ✔ Clinical analysis is securely stored for audit, review,
+        and future reference.
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ==================== HERO SECTION ==================== -->
+<div class="hero-section-simple">
+    <div class="hero-content-simple">
+        <div class="welcome-card">
+
+    <div style="display:flex; align-items:center; gap:20px;">
+
+        <!-- BRAINAI LOGO (WELCOME SIDE ONLY) -->
+        <img src="{{ url_for('static', filename='brainai.png') }}"
+             alt="BrainAI Logo"
+             style="
+                height:64px;
+                width:64px;
+                border-radius:12px;
+                background:#fff;
+                padding:6px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+             ">
+
+        <!-- WELCOME TEXT -->
+        <div>
+            <h2 style="margin:0;">
+                Welcome back, Dr. {{ session.doctor }}
+            </h2>
+            <p style="margin:4px 0 0; color:#6c757d;">
+                {{ current_date }} · {{ current_time }}
+            </p>
+        </div>
+
+    </div>
+
+        <div class="hero-subtitle">
+            <p>AI-assisted neurological disorder detection platform</p>
+            <p class="subtext">Supporting clinical decisions with deep learning analysis</p>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== QUICK STATS ==================== -->
+<div class="quick-stats">
+    <div class="stat-item">
+        <div class="stat-icon">
+            <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-info">
+            <span class="stat-label">Recent Cases</span>
+            <span class="stat-value">24</span>
+        </div>
+    </div>
+    
+    <div class="stat-item">
+        <div class="stat-icon">
+            <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="stat-info">
+            <span class="stat-label">Accuracy Rate</span>
+            <span class="stat-value">98.7%</span>
+        </div>
+    </div>
+    
+    <div class="stat-item">
+        <div class="stat-icon">
+            <i class="fas fa-bolt"></i>
+        </div>
+        <div class="stat-info">
+            <span class="stat-label">Avg. Processing</span>
+            <span class="stat-value">2.4s</span>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== CLINICAL WORKFLOW ==================== -->
+<div class="workflow-section">
+    <h3><i class="fas fa-stethoscope"></i> Clinical Workflow</h3>
+    
+    <div class="workflow-steps">
+        <div class="workflow-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h4>Image Upload</h4>
+                <p>Upload MRI/CT scans for immediate AI analysis</p>
+                <a href="/detect" class="step-link">Start Detection →</a>
+            </div>
+        </div>
+        
+        <div class="workflow-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h4>Review Analysis</h4>
+                <p>Examine AI-generated findings and confidence metrics</p>
+                <a href="/dashboard" class="step-link">View Dashboard →</a>
+            </div>
+        </div>
+        
+        <div class="workflow-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h4>Clinical Decision</h4>
+                <p>Use AI insights to inform diagnosis and treatment planning</p>
+                <a href="/analysis" class="step-link">Clinical Notes →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== AI INSIGHTS ==================== -->
+<div class="insights-section">
+    <div class="insight-card">
+        <div class="insight-icon">
+            <i class="fas fa-robot"></i>
+        </div>
+        <div class="insight-content">
+            <h4>AI Assistant Available</h4>
+            <p>Ask questions about symptoms, treatments, or clinical guidelines</p>
+            <a href="/chatbot" class="btn-outline">
+                <i class="fas fa-comment-medical"></i> Consult AI Assistant
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

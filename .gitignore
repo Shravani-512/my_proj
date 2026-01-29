@@ -1,0 +1,6 @@
+models/
+*.h5
+dataset/
+dataset_global/
+__pycache__/
+venv/

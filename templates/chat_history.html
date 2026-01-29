@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    <h2><i class="fas fa-history"></i> Case & Chat History</h2>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+        <div class="search-box">
+            <div class="search-input-group">
+                <label><i class="fas fa-calendar"></i> Search by Date</label>
+                <input type="text" id="date-search" placeholder="e.g., 18-01-2026">
+            </div>
+            <div class="search-input-group">
+                <label><i class="fas fa-disease"></i> Search by Disease</label>
+                <input type="text" id="disease-search" placeholder="brain_cancer, stroke">
+            </div>
+        </div>
+
+        <div style="display:flex; gap:0.5rem;">
+            <button class="search-btn" id="search-button">
+                <i class="fas fa-search"></i> Search
+            </button>
+            <button class="clear-btn" id="clear-button">
+                <i class="fas fa-times"></i> Clear
+            </button>
+        </div>
+    </div>
+
+    <!-- Records Count -->
+    <p style="margin:10px 0; color:#4b5563;">
+        <i class="fas fa-chart-bar"></i>
+        <span id="record-count">{{ records|length }}</span> records found
+    </p>
+
+    <!-- TABLE -->
+    <div class="chat-history-wrapper">
+        <table id="history-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Disease</th>
+                    <th>Prediction</th>
+                    <th>Confidence</th>
+                    <th>Doctor Question</th>
+                    <th>AI Answer</th>
+                    <th>Report</th>
+                </tr>
+            </thead>
+
+            <tbody id="table-body">
+            {% for r in records %}
+                <tr class="history-row">
+                    <td>{{ r.timestamp }}</td>
+                    <td>{{ r.disease.replace('_',' ').title() }}</td>
+                    <td>{{ r.prediction }}</td>
+                    <td><span class="confidence-badge">{{ r.confidence }}%</span></td>
+
+                    <!-- QUESTION -->
+                    <td>
+                        {% if r.question == "—" %}
+                            <span class="text-muted">
+                                <i class="fas fa-info-circle"></i> No query asked
+                            </span>
+                        {% else %}
+                            {{ r.question }}
+                        {% endif %}
+                    </td>
+
+                    <!-- ANSWER -->
+                    <td>
+                        {% if r.answer == "AI prediction generated" %}
+                            <span class="badge bg-success">
+                                <i class="fas fa-brain"></i> Prediction
+                            </span>
+                        {% else %}
+                            {{ r.answer }}
+                        {% endif %}
+                    </td>
+
+                    <!-- REPORT -->
+                    <td>
+                        {% if r.report_pdf %}
+                        <a href="/{{ r.report_pdf }}" target="_blank" class="report-link">
+                            <i class="fas fa-file-pdf"></i> View
+                        </a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+
+            {% if records|length == 0 %}
+                <tr>
+                    <td colspan="7" class="no-records">
+                        <i class="fas fa-inbox"></i>
+                        <p>No records found.</p>
+                    </td>
+                </tr>
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- REPORT MODAL -->
+<div class="report-modal" id="reportModal">
+    <div class="report-modal-content">
+        <div class="report-modal-header">
+            <h3><i class="fas fa-file-medical-alt"></i> Medical Report</h3>
+            <button id="closeModalBtn">&times;</button>
+        </div>
+
+        <div class="report-modal-body">
+            <div id="reportContent"></div>
+        </div>
+
+        <div class="report-modal-footer">
+            <button id="printReportBtn"><i class="fas fa-print"></i> Print</button>
+            <button id="saveReportBtn"><i class="fas fa-file-pdf"></i> Save PDF</button>
+            <button id="closeReportBtn"><i class="fas fa-times"></i> Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const rows = document.querySelectorAll('.history-row');
+    const dateSearch = document.getElementById('date-search');
+    const diseaseSearch = document.getElementById('disease-search');
+    const recordCount = document.getElementById('record-count');
+
+    function filterTable() {
+        let count = 0;
+        rows.forEach(row => {
+            const date = row.cells[0].innerText.toLowerCase();
+            const disease = row.cells[1].innerText.toLowerCase();
+
+            const matchDate = date.includes(dateSearch.value.toLowerCase());
+            const matchDisease = disease.includes(diseaseSearch.value.toLowerCase());
+
+            if (matchDate && matchDisease) {
+                row.style.display = '';
+                count++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+        recordCount.textContent = count;
+    }
+
+    dateSearch.addEventListener('input', filterTable);
+    diseaseSearch.addEventListener('input', filterTable);
+});
+
+// MODAL LOGIC
+const modal = document.getElementById('reportModal');
+const reportContent = document.getElementById('reportContent');
+
+document.querySelectorAll('.report-link').forEach(link => {
+    link.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const row = this.closest('tr');
+        let question = row.cells[4].innerText.trim();
+        let answer = row.cells[5].innerText.trim();
+
+        if (question.includes("No query")) {
+            question = "No doctor query was asked for this case.";
+        }
+
+        if (answer.includes("Prediction")) {
+            answer = "AI generated the diagnosis automatically from the uploaded scan.";
+        }
+
+        reportContent.innerHTML = `
+            <h3>Diagnosis Summary</h3>
+            <p><strong>Disease:</strong> ${row.cells[1].innerText}</p>
+            <p><strong>Prediction:</strong> ${row.cells[2].innerText}</p>
+            <p><strong>Confidence:</strong> ${row.cells[3].innerText}</p>
+            <p><strong>Doctor Query:</strong> ${question}</p>
+            <p><strong>AI Response:</strong> ${answer}</p>
+            <p class="text-muted">This report is AI-generated for clinical decision support.</p>
+        `;
+
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    });
+});
+
+function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
+
+document.getElementById('closeModalBtn').onclick = closeModal;
+document.getElementById('closeReportBtn').onclick = closeModal;
+document.getElementById('printReportBtn').onclick = () => window.print();
+document.getElementById('saveReportBtn').onclick = () => window.print();
+
+</script>
+
+{% endblock %}

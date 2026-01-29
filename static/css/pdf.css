@@ -1,0 +1,104 @@
+/* ===== PDF BASE ===== */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000;
+    background: #fff;
+    margin: 0;
+    padding: 20px;
+}
+
+/* ===== HEADER ===== */
+.pdf-header {
+    text-align: center;
+    border-bottom: 3px solid #1e3a8a;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.pdf-header h1 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.pdf-header p {
+    font-size: 12px;
+    color: #555;
+    margin-top: 4px;
+}
+
+/* ===== SUMMARY ===== */
+.summary-box {
+    margin-bottom: 20px;
+}
+
+.summary-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.summary-table td {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    font-size: 13px;
+}
+
+.summary-table td:first-child {
+    background: #f0f4ff;
+    width: 30%;
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+    font-size: 16px;
+    margin: 20px 0 10px;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 4px;
+}
+
+/* ===== IMAGE TABLE ===== */
+.image-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.image-cell {
+    width: 50%;
+    text-align: center;
+    vertical-align: top;
+    padding: 10px;
+}
+
+/* FIXED HEADING STYLE */
+.image-title {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #aaa;
+    padding-bottom: 4px;
+}
+
+/* IMAGE FIX */
+.scan-img {
+    width: 260px;
+    height: auto;
+    border: 1px solid #000;
+}
+
+/* ===== NOTE ===== */
+.clinical-note {
+    margin-top: 20px;
+    font-size: 12px;
+    border-left: 4px solid #1e3a8a;
+    padding-left: 10px;
+}
+
+/* ===== FOOTER ===== */
+.pdf-footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 11px;
+    color: #555;
+    border-top: 2px solid #ccc;
+    padding-top: 6px;
+}

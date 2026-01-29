@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>📊 Diagnostic Dashboard</h2>
+
+{% if no_data %}
+    <p class="text-muted">No diagnostic data available yet.</p>
+{% else %}
+
+<hr>
+
+<!-- SUMMARY -->
+<h4>🧠 Diagnosis Summary</h4>
+
+<p><b>Disease:</b> {{ report.disease.replace('_',' ').title() }}</p>
+<p><b>Prediction:</b> {{ report.prediction }}</p>
+<p><b>Confidence:</b> {{ confidence }}%</p>
+
+<p>
+<b>Severity:</b>
+<span class="badge bg-{{ severity_color }}">
+    {{ severity }}
+</span>
+</p>
+
+<hr>
+
+<!-- AI VISUAL EXPLANATION -->
+<h4>🔥 AI Visual Explanation (Grad-CAM)</h4>
+
+<div style="display:flex; gap:40px; justify-content:center; flex-wrap:wrap;">
+
+    <!-- ORIGINAL IMAGE -->
+    <div style="text-align:center;">
+        <h6>Original Brain Scan</h6>
+        <img src="/{{ report.original_image }}"
+             class="img-fluid rounded shadow"
+             style="max-width:300px;">
+    </div>
+
+    <!-- HEATMAP -->
+    <div style="text-align:center;">
+        <h6>AI Attention Heatmap</h6>
+        <img src="/{{ report.heatmap }}"
+             class="img-fluid rounded shadow"
+             style="max-width:300px;">
+    </div>
+
+</div>
+
+<hr>
+
+<!-- CLINICAL NOTE -->
+<h4>⚕️ Clinical Interpretation</h4>
+<p>
+The AI system highlights brain regions that influenced the diagnosis.
+Higher severity indicates stronger pathological patterns.
+Final diagnosis must be confirmed by a neurologist.
+</p>
+
+<!-- ACTION BUTTONS -->
+<div class="mt-4">
+    <a href="/dashboard/pdf" class="btn btn-outline-primary">
+        📄 Export Dashboard as PDF
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

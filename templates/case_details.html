@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>🧠 Case Detail View</h2>
+
+<p><b>Date:</b> {{ case.timestamp }}</p>
+<p><b>Disease:</b> {{ case.disease }}</p>
+<p><b>Prediction:</b> {{ case.prediction }}</p>
+<p><b>Confidence:</b> {{ case.confidence }}%</p>
+
+<hr>
+
+<h3>🧪 Doctor Question</h3>
+<p>{{ case.question }}</p>
+
+<h3>🤖 AI Response</h3>
+<p>{{ case.answer }}</p>
+
+<hr>
+
+<a href="/{{ case.report_pdf }}" target="_blank">
+    <button>⬇ Download Report PDF</button>
+</a>
+
+{% endblock %}

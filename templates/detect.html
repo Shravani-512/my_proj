@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>🧪 Disease Detection</h2>
+
+<form action="/detect" method="POST" enctype="multipart/form-data">
+    <label>Select Disease</label>
+    <select name="disease" required>
+        <option value="alzheimers">Alzheimer's Disease</option>
+        <option value="brain_tumor">Brain Tumor</option>
+        <option value="brain_stroke">Brain Stroke</option>
+    </select>
+
+    <br><br>
+    <input type="file" name="image" required>
+    <br><br>
+    <button type="submit">Detect</button>
+</form>
+
+{% if error %}
+<hr>
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+{% if result %}
+<hr>
+
+<h4>📊 Detection Result</h4>
+<p><b>Disease:</b> {{ result.disease.replace('_',' ').title() }}</p>
+<p><b>Prediction:</b> {{ result.prediction }}</p>
+<p><b>Confidence:</b> {{ result.confidence }}%</p>
+
+<hr>
+
+<h4>🔥 AI Visual Explanation (Grad-CAM)</h4>
+
+<div style="display:flex; gap:40px; justify-content:center; flex-wrap:wrap;">
+
+    <div style="text-align:center;">
+        <h5>Original Brain Scan</h5>
+        <img src="/{{ result.original_image }}"
+             style="max-width:300px;"
+             class="img-fluid rounded shadow">
+    </div>
+
+    <div style="text-align:center;">
+        <h5>AI Attention Heatmap</h5>
+        <img src="/{{ result.heatmap }}"
+             style="max-width:300px;"
+             class="img-fluid rounded shadow">
+    </div>
+
+</div>
+
+<hr>
+
+<h4>⚕️ Clinical Note</h4>
+<p>
+This AI result is a decision-support tool only.
+Final diagnosis must be confirmed by a qualified neurologist.
+</p>
+
+{% endif %}
+
+{% endblock %}

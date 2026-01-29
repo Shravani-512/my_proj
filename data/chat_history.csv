@@ -1,0 +1,62 @@
+timestamp,doctor,disease,prediction,confidence,question,answer,report_pdf
+
+23-12-2025 12:40,shravani,brain_cancer,Tumor,100.0,can you explain the brain diseases completely,"There are numerous types of brain diseases that can affect the brain and its normal functioning. These diseases can be classified into various categories based on their causes, symptoms, and effects on the brain. Some common brain diseases include:
+
+1. Neurodegenerative diseases: These are diseases that cause the progressive degeneration and death of nerve cells in the brain. Some examples of neurodegenerative diseases include Alzheimer's disease, Parkinson's disease, Huntington's disease, and amyotrophic lateral sclerosis (ALS).
+
+2. Infectious diseases: These are diseases caused by viral, bacterial, or fungal infections that affect the brain. Examples of brain infections include meningitis, encephalitis, and brain abscesses.
+
+3. Brain tumors: Brain tumors are abnormal growths of cells in the brain that can be either benign or malignant. Tumors can affect brain function by putting pressure on surrounding brain tissue or by interfering with normal brain signaling.
+
+4. Stroke: A stroke occurs when there is a disruption in blood flow to the brain, either due to a blockage (ischemic stroke) or a burst blood vessel (hemorrhagic stroke). Strokes can cause brain damage and result in various neurological deficits.
+
+5. Traumatic brain injury (TBI): TBIs occur as a result of a blow, jolt, or penetrating injury to the head that disrupts normal brain function. TBIs can range from mild concussions to severe brain damage and can lead to long-term cognitive, physical, and emotional impairments.
+
+6. Autoimmune diseases: Autoimmune diseases occur when the immune system mistakenly attacks healthy cells in the brain, leading to inflammation and damage. Examples of autoimmune brain diseases include multiple sclerosis and autoimmune encephalitis.
+
+The treatment and management of brain diseases depend on the specific condition and its underlying causes. Treatment options may include medications, surgery, physical therapy, and supportive care. Early detection and intervention are crucial for improving outcomes and quality of life for individuals with brain diseases.",static/reports/report_20251223115752.pdf
+23-12-2025 21:45,shravani,brain_cancer,Healthy,53.5,tell me precautions if i have brain cancer,"If someone has been diagnosed with brain cancer, it is important for them to take certain precautions to ensure their safety and well-being. Some precautions that can be taken include:
+
+1. Follow your doctor's treatment plan: It is important to follow your doctor's recommended treatment plan, which may include surgery, radiation therapy, chemotherapy, or a combination of these treatments.
+
+2. Monitor symptoms: Keep track of any changes or new symptoms that you may experience and report them to your healthcare provider.
+
+3. Take care of your overall health: Eat a balanced diet, exercise regularly, and get plenty of rest to help support your body's immune system as it fights the cancer.
+
+4. Avoid exposure to harmful substances: Limit your exposure to harmful substances such as tobacco smoke, pesticides, and other environmental toxins that may increase your risk of cancer.
+
+5. Stay hydrated: Drink plenty of water to help flush out toxins and keep your body hydrated.
+
+6. Practice stress management: Engage in stress-reducing activities such as meditation, yoga, or spending time with loved ones to help cope with the emotional challenges of a cancer diagnosis.
+
+7. Seek support: Join a support group or talk to a therapist to help cope with the emotional and psychological impact of a brain cancer diagnosis.
+
+8. Follow-up appointments: Attend all scheduled follow-up appointments with your healthcare provider to monitor your progress and address any concerns.
+
+It is important to work closely with your healthcare team to ensure you are taking the necessary precautions to manage your brain cancer and improve your overall quality of life.",static/reports/report_20251223205002.pdf
+23-12-2025 21:48,shravani,alzheimers,MildDemented,73.58, mention the alzheimers related tests to be performed,"1. Mini Mental State Examination (MMSE): This test assesses various cognitive functions such as memory, attention, language, and orientation.
+
+2. Montreal Cognitive Assessment (MoCA): Similar to the MMSE, the MoCA assesses various cognitive functions and is often used to screen for early signs of dementia.
+
+3. Clock-Drawing Test: This test assesses visuospatial skills and executive function by asking the individual to draw a clock face with specific instructions.
+
+4. Blood tests: Blood tests can be performed to rule out other potential causes of memory loss, such as vitamin deficiencies or thyroid problems.
+
+5. Neurological exam: A neurological exam can help evaluate the individual's overall brain function, including their reflexes, muscle strength, and coordination.
+
+6. Brain imaging tests: Imaging tests such as MRI or CT scans can help identify changes in the brain that are associated with Alzheimer's disease.
+
+7. Genetic testing: In some cases, genetic testing may be recommended to identify any genetic risk factors for Alzheimer's disease.
+
+8. Cognitive assessments: These tests may include more in-depth evaluations of memory, language, problem-solving, and other cognitive abilities to determine the extent of cognitive impairment.",static/reports/report_20251223214659.pdf
+18-01-2026 16:05,hanruth,brain_stroke,Normal,99.99,—,AI prediction generated,static/reports/report_20260118160548.pdf
+18-01-2026 16:07,hanruth,brain_cancer,Cancer,99.96,—,AI prediction generated,static/reports/report_20260118160715.pdf
+20-01-2026 06:51,hanruth,brain_tumor,Tumor,99.98,—,AI prediction generated,static/reports/report_20260120065125.pdf
+20-01-2026 06:54,hanruth,brain_tumor,Tumor,100.0,—,AI prediction generated,static/reports/report_20260120065401.pdf
+20-01-2026 19:21,hanruth,alzheimers,ModerateDemented,100.0,—,AI prediction generated,static/reports/report_20260120192145.pdf
+20-01-2026 20:01,hanruth,alzheimers,ModerateDemented,100.0,—,AI prediction generated,static/reports/report_20260120200113.pdf
+20-01-2026 20:05,hanruth,alzheimers,ModerateDemented,100.0,—,AI prediction generated,static/reports/report_20260120200528.pdf
+20-01-2026 22:41,hanruth,alzheimers,MildDemented,79.97,—,AI prediction generated,static/reports/report_20260120224127.pdf
+21-01-2026 13:21,varsha,alzheimers,ModerateDemented,100.0,—,AI prediction generated,static/reports/report_20260121132122.pdf
+21-01-2026 14:12,hanruth,alzheimers,ModerateDemented,99.93,—,AI prediction generated,static/reports/report_20260121141258.pdf
+29-01-2026 08:00,hanruth,alzheimers,ModerateDemented,100.0,—,AI prediction generated,static/reports/report_20260129080020.pdf

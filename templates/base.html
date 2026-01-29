@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroCare AI - Neurological Disorder Detection</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+</head>
+
+<body>
+
+{% if session.doctor %}
+<nav>
+    <div class="nav-container">
+
+        <!-- BRAND WITH LOGO -->
+        <div class="nav-brand">
+            <img src="{{ url_for('static', filename='logo.png') }}"
+                 alt="NeuroCare AI Logo"
+                 style="height:36px; margin-right:10px;">
+            <span>NeuroCare AI</span>
+        </div>
+
+        <!-- NAV LINKS -->
+        <div class="nav-links">
+            <a href="/home"><i class="fas fa-home"></i> Home</a>
+            <a href="/detect"><i class="fas fa-search"></i> Detect</a>
+            <a href="/dashboard"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="/analysis"><i class="fas fa-clipboard-list"></i> Analysis</a>
+            <a href="/chatbot"><i class="fas fa-robot"></i> Disease Bot</a>
+            <a href="/chat-history"><i class="fas fa-comments"></i> Chat History</a> |
+            <a href="/logout" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+
+        <!-- USER INFO -->
+        <div class="nav-user">
+            <i class="fas fa-user-md"></i>
+            <span>Dr. {{ session.doctor }}</span>
+        </div>
+
+    </div>
+</nav>
+{% endif %}
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+
+    <!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    <i class="fas fa-info-circle"></i> {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</div>
+
+{% if session.doctor %}
+<footer>
+    <div class="footer-content">
+        <p>
+            <i class="fas fa-shield-alt"></i>
+            <strong>NeuroCare AI v2.0</strong> – Clinical Decision Support System
+        </p>
+
+        <p class="footer-disclaimer">
+            <i class="fas fa-exclamation-triangle"></i>
+            This system provides AI-based assistance and is intended strictly
+            for clinical decision support. All results must be verified by a
+            qualified medical professional.
+        </p>
+
+        <p class="footer-copyright">
+            &copy; 2024 NeuroCare AI Research Division. All rights reserved.
+        </p>
+    </div>
+</footer>
+{% endif %}
+
+<!-- ALERT AUTO-HIDE SCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(function () {
+        var alerts = document.querySelectorAll('.alert');
+        alerts.forEach(function (alert) {
+            alert.style.transition = 'opacity 0.5s ease';
+            alert.style.opacity = '0';
+            setTimeout(function () {
+                alert.style.display = 'none';
+            }, 500);
+        });
+    }, 5000);
+});
+</script>
+
+</body>
+</html>
